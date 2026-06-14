@@ -1,0 +1,112 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Theme via CSS custom properties. Toggled by .dark / .light on <html>.
+   The no-flicker inline script in index.html sets the class before paint. */
+:root,
+:root.dark {
+  --bg: #0a0a0c;
+  --card: #111114;
+  --card-2: #16161b;
+  --border: #1e1e24;
+  --text: #e8e8f0;
+  --text-muted: #9a9aa8;
+  --accent: #3b82f6;
+  --accent-hover: #2563eb;
+}
+
+:root.light {
+  --bg: #f8f8fa;
+  --card: #ffffff;
+  --card-2: #f1f1f5;
+  --border: #e2e2e8;
+  --text: #0a0a0c;
+  --text-muted: #5a5a68;
+  --accent: #3b82f6;
+  --accent-hover: #2563eb;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Inter", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  /* smooth, flicker-free theme transition */
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Utility shorthands bound to the CSS variables */
+.bg-app {
+  background-color: var(--bg);
+}
+.bg-card {
+  background-color: var(--card);
+}
+.bg-card2 {
+  background-color: var(--card-2);
+}
+.border-app {
+  border-color: var(--border);
+}
+.text-app {
+  color: var(--text);
+}
+.text-muted {
+  color: var(--text-muted);
+}
+.text-accent {
+  color: var(--accent);
+}
+.bg-accent {
+  background-color: var(--accent);
+}
+
+.theme-surface,
+.theme-surface * {
+  transition: background-color 0.3s ease, border-color 0.3s ease,
+    color 0.3s ease;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Inputs inherit theme */
+input[type="text"],
+input[type="number"] {
+  color: var(--text);
+}
+input::placeholder {
+  color: var(--text-muted);
+  opacity: 0.7;
+}
+
+/* Spinner */
+.spinner {
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  border-top-color: #fff;
+  border-radius: 9999px;
+  animation: spin 0.7s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
